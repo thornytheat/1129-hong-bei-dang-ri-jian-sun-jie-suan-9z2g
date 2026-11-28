@@ -106,3 +106,19 @@
 {"historical_lot": "H-27-1", "day": 27, "station": "中庭", "sku": "海盐长棍", "remaining": 30, "minutes": 113, "late_sales": 20, "daypart": 0, "rain_mm": 0, "censored": 0, "observed_day": 27}
 {"historical_lot": "H-27-2", "day": 27, "station": "写字楼口", "sku": "栗子软欧", "remaining": 33, "minutes": 130, "late_sales": 22, "daypart": 1, "rain_mm": 2, "censored": 0, "observed_day": 27}
 {"historical_lot": "H-27-3", "day": 27, "station": "北厅", "sku": "全麦贝果", "remaining": 8, "minutes": 37, "late_sales": 5, "daypart": 2, "rain_mm": 11, "censored": 0, "observed_day": 27}
+{"historical_lot": "H-21-4", "day": 21, "station": "中庭", "sku": "蜂蜜燕麦", "remaining": 16, "minutes": 60, "late_sales": 12, "daypart": 0, "rain_mm": 0, "censored": 0, "observed_day": 21}
+{"historical_lot": "H-22-4", "day": 22, "station": "中庭", "sku": "蜂蜜燕麦", "remaining": 18, "minutes": 75, "late_sales": 13, "daypart": 1, "rain_mm": 2, "censored": 0, "observed_day": 22}
+{"historical_lot": "H-23-4", "day": 23, "station": "中庭", "sku": "蜂蜜燕麦", "remaining": 14, "minutes": 50, "late_sales": 10, "daypart": 2, "rain_mm": 0, "censored": 0, "observed_day": 23}
+{"historical_lot": "H-25-4", "day": 25, "station": "中庭", "sku": "蜂蜜燕麦", "remaining": 20, "minutes": 90, "late_sales": 15, "daypart": 4, "rain_mm": 6, "censored": 0, "observed_day": 25, "full_price": 1}
+{"historical_lot": "H-26-4", "day": 26, "station": "中庭", "sku": "蜂蜜燕麦", "remaining": 17, "minutes": 70, "late_sales": 12, "daypart": 5, "rain_mm": 0, "censored": 0, "observed_day": 26, "full_price": 1}
+{"historical_lot": "H-27-4", "day": 27, "station": "中庭", "sku": "蜂蜜燕麦", "remaining": 22, "minutes": 100, "late_sales": 17, "daypart": 6, "rain_mm": 2, "censored": 0, "observed_day": 27, "full_price": 1}
+{"historical_lot": "H-27-5", "day": 27, "station": "中庭", "sku": "蜂蜜燕麦", "remaining": 15, "minutes": 65, "late_sales": 11, "daypart": 6, "rain_mm": 11, "censored": 0, "observed_day": 27, "full_price": 1}
+{"historical_lot": "H-25-5", "day": 25, "station": "中庭", "sku": "栗子软欧", "remaining": 24, "minutes": 95, "late_sales": 18, "daypart": 4, "rain_mm": 0, "censored": 0, "observed_day": 25, "full_price": 1}
+{"historical_lot": "H-26-5", "day": 26, "station": "中庭", "sku": "栗子软欧", "remaining": 21, "minutes": 78, "late_sales": 15, "daypart": 5, "rain_mm": 2, "censored": 0, "observed_day": 26, "full_price": 1}
+{"historical_lot": "H-27-6", "day": 27, "station": "中庭", "sku": "栗子软欧", "remaining": 26, "minutes": 110, "late_sales": 20, "daypart": 6, "rain_mm": 0, "censored": 0, "observed_day": 27, "full_price": 1}
+{"historical_lot": "H-27-7", "day": 27, "station": "中庭", "sku": "栗子软欧", "remaining": 18, "minutes": 60, "late_sales": 13, "daypart": 6, "rain_mm": 6, "censored": 0, "observed_day": 27, "full_price": 1}
+{"historical_lot": "H-21-6", "day": 21, "station": "中庭", "sku": "栗子软欧", "remaining": 23, "minutes": 88, "late_sales": 17, "daypart": 0, "rain_mm": 0, "censored": 0, "observed_day": 21}
+{"historical_lot": "H-22-6", "day": 22, "station": "中庭", "sku": "栗子软欧", "remaining": 25, "minutes": 102, "late_sales": 19, "daypart": 1, "rain_mm": 2, "censored": 0, "observed_day": 22}
+{"historical_lot": "H-23-5", "day": 23, "station": "中庭", "sku": "栗子软欧", "remaining": 20, "minutes": 72, "late_sales": 14, "daypart": 2, "rain_mm": 0, "censored": 0, "observed_day": 23}
+{"historical_lot": "H-24-5", "day": 24, "station": "中庭", "sku": "栗子软欧", "remaining": 18, "minutes": 64, "late_sales": 13, "daypart": 3, "rain_mm": 6, "censored": 0, "observed_day": 28}
+{"historical_lot": "H-27-8", "day": 27, "station": "中庭", "sku": "栗子软欧", "remaining": 27, "minutes": 115, "late_sales": 20, "daypart": 6, "rain_mm": 2, "censored": 0, "observed_day": 27}

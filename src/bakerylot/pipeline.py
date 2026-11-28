@@ -47,9 +47,9 @@ def run(capacity: int | None = None, *, dataset: Path | None = None) -> dict:
     if not 1 <= budget <= 100:
         raise ValueError("DISCOUNT_BUDGET_RANGE")
     source = ROOT / "sample_data" if dataset is None else dataset
-    files = ("oven_handover.ndjson", "counter_postings.ndjson", "dayend_history.ndjson", "register_receipts.ndjson", "voucher_campaigns.ndjson")
-    (oven_rows, movements, past_rows, slips, campaigns), hashes = zip(*(read_documents(source, name) for name in files), strict=True)
-    intake, ledger, history, registers = ovens.inspect(oven_rows), inventory.inspect(movements), demand.inspect(past_rows), closing.inspect(slips)
+    files = ("oven_handover.ndjson", "counter_postings.ndjson", "dayend_history.ndjson", "register_receipts.ndjson", "voucher_campaigns.ndjson", "markdown_windows.ndjson")
+    (oven_rows, movements, past_rows, slips, campaigns, window_rows), hashes = zip(*(read_documents(source, name) for name in files), strict=True)
+    intake, ledger, history, registers, window_intake = ovens.inspect(oven_rows), inventory.inspect(movements), demand.inspect(past_rows), closing.inspect(slips), closing.inspect_windows(window_rows)
     cutoff = {"day": config["day"], "minute": config["minute"]}
     current, current_errors = ovens.close_candidates(intake.records, **cutoff)
     balances, ledger_errors = inventory.snapshot(ledger.records, **cutoff)
@@ -82,6 +82,17 @@ def run(capacity: int | None = None, *, dataset: Path | None = None) -> dict:
     receipts = closing.batch_close(registers.records, authorized, vouchers)
     receipts_summary = closing.receipt_totals(receipts)
     cashbook = closing.rollup(registers.records, receipts)
+    markdown_net = closing.settle_markdown_lots(
+        history.records,
+        cut_day=config["day"],
+        windows=window_intake.records,
+        tickets=current,
+        stock_by_lot={line["lot"]: line for line in usable},
+        ledger_by_lot=balances,
+        closures=receipts,
+        rain_mm=config["rain_mm"],
+    )
+    markdown_net_summary = closing.net_revenue_summary(markdown_net)
     audit_id = closing.revision_key(policies={**config, "budget_yuan": budget}, inputs=hashes, evidence=receipts)
     rows = [{**row, "reserved_yuan": round(row["reserved"] / 100, 2)} for row in authorized]
     diagnostics = approvals.estimate_combinations(
@@ -100,7 +111,8 @@ def run(capacity: int | None = None, *, dataset: Path | None = None) -> dict:
         stage("余货拟合", f"按 {len(training)} 种商品独立拟合尾段销量", forecasts + replay + transfer_check + denied),
         stage("折价区间", f"批准前核对 {len(forecasts)} 个区间和历史距离", [{"商品": sku, **uncertainty.summarize(model[1])} for sku, model in training.items()]),
         stage("促销限量", f"按 ¥{budget} 上限预留 ¥{used/100:.2f}", rows + [diagnostics.evidence()] + comparison + approvals.stock_movements(rows)),
-        stage("日结汇总", f"{receipts_summary['approved']} 张收据验证通过，{receipts_summary['exceptions']} 张待查", receipts + [line.evidence() for line in cashbook] + coupon_issues),
+        stage("日结汇总", f"{receipts_summary['approved']} 张收据验证通过，{receipts_summary['exceptions']} 张待查；折价净收益确认 {markdown_net_summary['已确认炉次']} 炉，暂挂 {markdown_net_summary['暂不确认炉次']} 炉",
+              receipts + [line.evidence() for line in cashbook] + coupon_issues + markdown_net + [markdown_net_summary, window_intake.evidence()]),
     ]
     series = [{"label": row["lot"], "value": row["at_risk"]} for row in sorted(rows, key=lambda row: row["lot"])[:12]]
     return {"metrics": {"仍可售件数": totals["sellable"], "预留折扣（元）": used / 100,

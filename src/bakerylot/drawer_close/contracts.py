@@ -94,3 +94,22 @@ class Rejection:
 
     def evidence(self) -> dict:
         return {"row": self.row, "source": self.source, "field": self.field, "reason": self.reason}
+
+
+@dataclass(frozen=True, slots=True)
+class MarkdownWindow:
+    lot: str
+    day: int
+    start_min: int
+
+    @classmethod
+    def parse(cls, document: Mapping) -> "MarkdownWindow":
+        if not isinstance(document, Mapping):
+            raise RecordError("document", "OBJECT_REQUIRED")
+        lot = label(document, 'lot', max_chars=40)
+        day = magnitude(document, 'day', 1, 366, whole=True)
+        start_min = magnitude(document, 'start_min', 0, 1439, whole=True)
+        return cls(lot=lot, day=day, start_min=start_min)
+
+    def evidence(self) -> dict:
+        return {'lot': self.lot, 'day': self.day, 'start_min': self.start_min}

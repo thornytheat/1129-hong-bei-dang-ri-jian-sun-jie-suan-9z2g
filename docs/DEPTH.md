@@ -26,3 +26,6 @@
 | TRAP-43 | 校准桶没有验证样本 | 空集合误显示为百分之零 | 用 None 明示不可用并挂起审批 | `src/bakerylot/markdown_bands/analysis.py` | `tests/test_markdown_bands.py::test_no_validation_history_has_explicit_state` |
 | TRAP-44 | 当前样本远超历史支持 | 相信高销量误把余货放行 | 分位误差区间并拒绝超距离样本 | `src/bakerylot/markdown_bands/analysis.py` | `tests/test_markdown_bands.py::test_distribution_shift_holds_high_forecast` |
 | TRAP-53 | 一条与多条库存合并推断 | 按推断批重估缩放参数 | 存储不可变训练矩并逐样本计算 | `src/bakerylot/leftover_curve/analysis.py` | `tests/test_leftover_curve.py::test_mixed_batches_do_not_shift_predictions` |
+| TRAP-55 | 借别柜同品样本扩样 | 客流分布偏移后估低本柜原价销量，虚增折价净收益 | 本柜全程原价留出回放比较低估件数，借样加重低估即沿用本柜估计 | `src/bakerylot/drawer_close/markdown_net.py` | `tests/test_markdown_net.py::test_borrowed_sample_that_worsens_underestimate_is_rejected` |
+| TRAP-56 | 留出炉次进入自身回放 | 样本内拟合得到虚高对照，掩盖借样偏差 | 本柜与借柜拟合均剔除留出键，无全程原价可核实炉次时记未知 | `src/bakerylot/drawer_close/markdown_net.py` | `tests/test_markdown_net.py::test_late_full_price_holdout_never_enters_replay` |
+| TRAP-57 | 折价流水与收据件数不一致 | 用未对账实收确认净收益 | 件数不符即暂不确认，只统计对账通过且含折价的收据 | `src/bakerylot/drawer_close/markdown_net.py` | `tests/test_markdown_net.py::test_unit_mismatch_holds_net_revenue_unconfirmed` |

@@ -55,6 +55,7 @@ class DailyFinish:
     rain_mm: float
     censored: int
     observed_day: int
+    full_price: int = 0
 
     @classmethod
     def parse(cls, document: Mapping) -> "DailyFinish":
@@ -71,6 +72,8 @@ class DailyFinish:
         rain_mm = magnitude(document, 'rain_mm', 0, 500, whole=False)
         censored = magnitude(document, 'censored', 0, 1, whole=True)
         observed_day = magnitude(document, 'observed_day', 1, 366, whole=True)
+        # 缺省视为不可核实，避免把未声明的历史炉次当作全程原价对照。
+        full_price = magnitude(document, 'full_price', 0, 1, whole=True) if 'full_price' in document else 0
         return cls(
             historical_lot=historical_lot,
             day=day,
@@ -83,6 +86,7 @@ class DailyFinish:
             rain_mm=rain_mm,
             censored=censored,
             observed_day=observed_day,
+            full_price=full_price,
         )
 
     def evidence(self) -> dict:
@@ -98,6 +102,7 @@ class DailyFinish:
             'rain_mm': self.rain_mm,
             'censored': self.censored,
             'observed_day': self.observed_day,
+            'full_price': self.full_price,
         }
 
 

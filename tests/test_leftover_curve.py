@@ -6,13 +6,22 @@ from bakerylot.leftover_curve.contracts import DailyFinish, RecordError
 
 @pytest.fixture
 def document():
-    return {'historical_lot': 'HISTORICAL_LOT', 'day': 1, 'station': 'STATION', 'sku': 'SKU', 'remaining': 0, 'minutes': 0, 'late_sales': 0, 'daypart': 0, 'rain_mm': 0.0, 'censored': 0, 'observed_day': 1}
+    return {'historical_lot': 'HISTORICAL_LOT', 'day': 1, 'station': 'STATION', 'sku': 'SKU', 'remaining': 0, 'minutes': 0, 'late_sales': 0, 'daypart': 0, 'rain_mm': 0.0, 'censored': 0, 'observed_day': 1, 'full_price': 0}
 
 
 def test_contract_round_trip(document):
     entry = DailyFinish.parse(document)
     assert entry.evidence() == document
     assert DailyFinish.parse(entry.evidence()) == entry
+
+
+def test_full_price_defaults_to_unverified_when_absent(document):
+    raw = {k: v for k, v in document.items() if k != 'full_price'}
+    entry = DailyFinish.parse(raw)
+    assert entry.full_price == 0
+    assert entry.evidence()['full_price'] == 0
+    flagged = DailyFinish.parse({**raw, 'full_price': 1})
+    assert flagged.full_price == 1 and flagged.evidence()['full_price'] == 1
 
 
 def test_record_identity_normalizes_fullwidth(document):

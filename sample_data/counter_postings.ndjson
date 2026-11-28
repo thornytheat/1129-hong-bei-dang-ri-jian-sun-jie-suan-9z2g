@@ -64,3 +64,6 @@
 {"movement": "M-16-3", "lot": "炉-28-16", "kind": "sale", "units": 99, "day": 28, "posted_min": 1160, "discount_cents": 0}
 {"movement": "M-01-0", "lot": "炉-28-01", "kind": "sale", "units": 13, "day": 28, "posted_min": 1100, "discount_cents": 0}
 {"movement": "M-02-2", "lot": "炉-28-02", "kind": "donation", "units": 12, "day": 28, "posted_min": 1130, "discount_cents": 0}
+{"movement": "M-10-9", "lot": "炉-28-10", "kind": "markdown_sale", "units": 3, "day": 28, "posted_min": 1120, "discount_cents": 230}
+{"movement": "M-01-9", "lot": "炉-28-01", "kind": "markdown_sale", "units": 2, "day": 28, "posted_min": 1120, "discount_cents": 200}
+{"movement": "M-11-9", "lot": "炉-28-11", "kind": "markdown_sale", "units": 3, "day": 28, "posted_min": 1120, "discount_cents": 260}
